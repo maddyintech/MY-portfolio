@@ -1684,13 +1684,12 @@
       //  B) Web3Forms: endpoint "https://api.web3forms.com/submit" and extra: { access_key: "YOUR_KEY" }
       //  C) Your own Python API (contact_api.py): endpoint "https://YOUR-SERVICE.onrender.com/contact", extra: {}
       contact: {
-        endpoint: "https://formsubmit.co/ajax/madhavkatyanatwork@gmail.com",
-        extra: {
-          _subject: "New message from your portfolio website",
-          _template: "table",
-          _captcha: "false"
-        }
-      }
+  endpoint: "https://api.web3forms.com/submit",
+  extra: {
+    access_key: "2f258f0c-761e-4c28-bf15-2a729a675195",
+    subject: "New message from your portfolio website"
+  }
+}
     };
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
