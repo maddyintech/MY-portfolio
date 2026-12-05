@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Madhavatwork | Professional Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Portfolio of Madhav Kumar - AI/ML Engineer, Data Analyst, and Python Developer." />
   <meta name="theme-color" content="#030712" />
   <meta property="og:type" content="website" />
@@ -1208,8 +1209,16 @@
             My day-to-day work primarily revolves around writing robust and modular Python code, executing exploratory data analysis (EDA), and building machine learning models that solve real-world problems. Whether it's processing financial news streams through NLP pipelines or engineering clean data architectures, I believe in practical, highly optimized codebases that bridge the gap between experimental algorithms and reliable production applications.
           </p>
         </div>
-        
-          
+        <div class="about-card hover-float-card">
+          <h3>Quick Facts</h3>
+          <ul class="meta-list">
+            <li><strong>Name</strong> Madhav Kumar</li>
+            <li><strong>Degree</strong> B.Tech CSE (AI &amp; ML)</li>
+            <li><strong>University</strong> TMU, Moradabad</li>
+            <li><strong>Focus</strong> Python, ML, NLP, Web</li>
+            <li><strong>Internship</strong> InternPe (Python Programming)</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -1649,7 +1658,7 @@
           <a href="https://www.linkedin.com/in/madhav-kumar-ab4bb6384" target="_blank" rel="noopener" class="btn-3d-icon" aria-label="LinkedIn Profile">
             <i class="fa-brands fa-linkedin-in"></i>
           </a>
-          <a href="mailto:madhavkatyanintech@gmail.com" class="btn-3d-mail" id="sendEmailBtn">
+          <a href="mailto:madhavkatyanatwork@gmail.com" class="btn-3d-mail" id="sendEmailBtn">
             <i class="fa-solid fa-paper-plane"></i> Send Email
           </a>
         </div>
@@ -1684,12 +1693,13 @@
       //  B) Web3Forms: endpoint "https://api.web3forms.com/submit" and extra: { access_key: "YOUR_KEY" }
       //  C) Your own Python API (contact_api.py): endpoint "https://YOUR-SERVICE.onrender.com/contact", extra: {}
       contact: {
-  endpoint: "https://api.web3forms.com/submit",
-  extra: {
-    access_key: "2f258f0c-761e-4c28-bf15-2a729a675195",
-    subject: "New message from your portfolio website"
-  }
-}
+        endpoint: "https://formsubmit.co/ajax/madhavkatyanatwork@gmail.com",
+        extra: {
+          _subject: "New message from your portfolio website",
+          _template: "table",
+          _captcha: "false"
+        }
+      }
     };
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2029,13 +2039,17 @@
           let data = null;
           try { data = await res.json(); } catch (err) { /* response was not JSON */ }
           const rejected = data && (data.success === false || data.success === 'false' || data.ok === false);
-          if (!res.ok || rejected) throw new Error('Send failed with status ' + res.status);
+          if (!res.ok || rejected) {
+            console.error('Contact form: the mail service answered with status', res.status, data);
+            throw new Error('Send failed with status ' + res.status);
+          }
 
           lastSent = Date.now();
           form.reset();
           countEl.textContent = '0 / 2000';
           setStatus('Thank you, ' + name + '! Your message has been sent. I will reply to ' + email + '.', 'ok');
         } catch (err) {
+          console.error('Contact form failed:', err);
           setStatus('Sorry, the message could not be sent right now. Your text is still here. Please try again, or use the Send Email button below.', 'err');
         } finally {
           clearTimeout(timer);
