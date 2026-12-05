@@ -990,27 +990,6 @@
       color: var(--accent);
     }
 
-    /* ---- Did you know? fact card ---- */
-    #facts { padding: 70px 0; }
-    .fact-card { max-width: 860px; margin: 0 auto; padding: 32px; }
-    .fact-tag {
-      display: inline-block; padding: 4px 12px; border-radius: 9999px;
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;
-      color: var(--accent); border: 1px solid var(--border-color);
-    }
-    .fact-text {
-      margin: 16px 0 24px; font-size: 1.2rem; line-height: 1.65; color: var(--text-primary);
-      min-height: 5.2em; transition: opacity 0.18s ease;
-    }
-    .fact-text.is-fading { opacity: 0; }
-    .fact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .fact-count { margin-left: auto; color: var(--text-secondary); font-size: 0.85rem; }
-    @media (max-width: 600px) {
-      .fact-card { padding: 22px; }
-      .fact-text { font-size: 1.05rem; }
-      .fact-count { margin-left: 0; width: 100%; }
-    }
-
     footer {
       padding: 50px 0;
       text-align: center;
@@ -1700,24 +1679,6 @@
       </div>
     </div>
   </section>
-  <!-- Did You Know Section -->
-  <section id="facts">
-    <div class="container">
-      <div class="section-title-wrapper">
-        <h2 class="section-title">Did You Know?</h2>
-        <p class="section-subtitle">A random fact about AI and Python. Press the button for another one.</p>
-      </div>
-      <div class="fact-card hover-float-card">
-        <span class="fact-tag" id="factTag">AI</span>
-        <p class="fact-text" id="factText" aria-live="polite"></p>
-        <div class="fact-actions">
-          <button type="button" class="btn-3d-secondary" id="factNext"><i class="fa-solid fa-shuffle"></i> Next fact</button>
-          <button type="button" class="btn-3d-primary" id="factTry" hidden><i class="fa-brands fa-python"></i> Try it in Python</button>
-          <span class="fact-count" id="factCount"></span>
-        </div>
-      </div>
-    </div>
-  </section>
   </main>
 
   <!-- Footer -->
@@ -2199,97 +2160,6 @@
         pyRun.disabled = false;
       }
     });
-
-    // ===================== Did You Know? fact card =====================
-    (function () {
-      const section = document.getElementById('facts');
-      try {
-        const FACTS = [
-          { tag: 'Python', text: 'Python is named after the British comedy show Monty Python’s Flying Circus, not after the snake.' },
-          { tag: 'Python', text: 'Guido van Rossum started working on Python in December 1989 as a hobby project over the Christmas holidays.' },
-          { tag: 'Python', text: 'Python was first released in 1991. Python 3.0 followed in December 2008 and was not fully backward compatible with Python 2.' },
-          { tag: 'Python', text: 'Typing import this prints “The Zen of Python”. Its guiding principles come from PEP 20, which lists 20 ideas but writes down only 19.',
-            code: 'import this' },
-          { tag: 'Python', text: 'Python’s built-in sorted() and list.sort() use Timsort, an algorithm written by Tim Peters in 2002 for Python.',
-            code: 'words = ["pandas", "numpy", "keras", "scikit", "torch"]\nprint(sorted(words))\nprint(sorted(words, key=len))' },
-          { tag: 'Python', text: 'Python counts list positions from 0, and negative indexes count from the end, so my_list[-1] is always the last item.',
-            code: 'langs = ["Python", "C", "Java"]\nprint(langs[0])\nprint(langs[-1])' },
-          { tag: 'Python', text: 'The Python Playground on this page runs CPython compiled to WebAssembly through Pyodide, so your code never leaves your browser.',
-            code: 'import sys\nprint(sys.version)' },
-          { tag: 'Python', text: 'scikit-learn began in 2007 as a Google Summer of Code project by David Cournapeau.' },
-          { tag: 'Python', text: 'Wes McKinney started building pandas in 2008 while working at the investment firm AQR Capital Management.' },
-          { tag: 'AI', text: 'The term “artificial intelligence” was coined by John McCarthy for the 1956 Dartmouth summer workshop.' },
-          { tag: 'AI', text: 'In his 1950 paper “Computing Machinery and Intelligence”, Alan Turing proposed the imitation game, now known as the Turing Test.' },
-          { tag: 'AI', text: 'Arthur Samuel popularised the term “machine learning” in 1959 with a program that taught itself to play checkers.' },
-          { tag: 'AI', text: 'Frank Rosenblatt introduced the perceptron in 1958. It is an early ancestor of today’s neural networks.' },
-          { tag: 'AI', text: 'ELIZA, one of the first chatbots, was written by Joseph Weizenbaum at MIT in the mid-1960s.' },
-          { tag: 'AI', text: 'A 1986 paper by Rumelhart, Hinton and Williams helped popularise backpropagation, the method used to train most neural networks.' },
-          { tag: 'AI', text: 'In 1997 IBM’s Deep Blue defeated world chess champion Garry Kasparov in a six-game match.' },
-          { tag: 'AI', text: 'In 2012 a deep neural network called AlexNet won the ImageNet image-recognition contest by a wide margin, which helped spark the modern deep learning boom.' },
-          { tag: 'AI', text: 'In 2016 DeepMind’s AlphaGo beat Go champion Lee Sedol four games to one.' },
-          { tag: 'AI', text: 'The Transformer architecture, behind most modern language models, was introduced in the 2017 paper “Attention Is All You Need”.' },
-          { tag: 'AI', text: 'Training a neural network usually means nudging its weights step by step down an error curve. This method is called gradient descent.',
-            code: 'x = 5.0\nfor step in range(5):\n    x = x - 0.3 * (2 * x)   # minimise f(x) = x**2\n    print(step + 1, round(x, 4))' },
-          { tag: 'AI', text: 'Neural networks are often trained on GPUs because training is mostly large matrix multiplication, which GPUs can do in parallel.',
-            code: 'size = 60\na = [[1.0] * size for _ in range(size)]\nb = [[2.0] * size for _ in range(size)]\n# every cell below is an independent sum, so a GPU can compute them in parallel\nc = [[sum(a[i][k] * b[k][j] for k in range(size)) for j in range(size)] for i in range(size)]\nprint(len(c), "x", len(c[0]), "matrix, each cell =", c[0][0])' },
-          { tag: 'AI', text: 'Ada Lovelace published notes in 1843 that include what is often described as the first algorithm intended for a machine.' },
-          { tag: 'AI', text: 'The word “robot” comes from the Czech word robota, meaning forced labour, and was popularised by Karel Čapek’s 1920 play R.U.R.' }
-        ];
-
-        const tagEl = document.getElementById('factTag');
-        const textEl = document.getElementById('factText');
-        const countEl = document.getElementById('factCount');
-        const nextBtn = document.getElementById('factNext');
-        const tryBtn = document.getElementById('factTry');
-
-        // Shuffle so every fact appears once before any repeats.
-        let order = [], pos = -1, last = -1;
-        function reshuffle() {
-          order = FACTS.map((_, i) => i);
-          for (let i = order.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [order[i], order[j]] = [order[j], order[i]];
-          }
-          if (order[0] === last && order.length > 1) { [order[0], order[1]] = [order[1], order[0]]; }
-          pos = 0;
-        }
-        function show(i) {
-          const f = FACTS[i];
-          tagEl.textContent = f.tag;
-          textEl.textContent = f.text;
-          tryBtn.hidden = !f.code;
-          countEl.textContent = (pos + 1) + ' of ' + FACTS.length;
-          last = i;
-          textEl.classList.remove('is-fading');
-        }
-        function next() {
-          pos++;
-          if (pos >= order.length) { reshuffle(); }
-          const i = order[pos];
-          if (prefersReducedMotion) { show(i); return; }
-          textEl.classList.add('is-fading');
-          setTimeout(() => show(i), 180);
-        }
-
-        reshuffle();
-        show(order[0]);
-        nextBtn.addEventListener('click', next);
-
-        tryBtn.addEventListener('click', () => {
-          const f = FACTS[last];
-          const editor = document.getElementById('pyCode');
-          const target = document.getElementById('playground');
-          if (!f || !f.code || !editor || !target) return;
-          editor.value = f.code;
-          const status = document.getElementById('pyStatus');
-          if (status) status.textContent = 'Press Run to try this example';
-          target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
-        });
-      } catch (err) {
-        console.error('Fact card failed:', err);
-        if (section) section.style.display = 'none';
-      }
-    })();
 
     // ===================== Random AI/ML headline (fresh on every visit) =====================
     (async function () {
