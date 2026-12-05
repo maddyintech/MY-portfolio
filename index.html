@@ -1034,14 +1034,6 @@
     .pg-note { color: var(--text-secondary); font-size: 0.85rem; margin-top: 14px; }
     .btn-3d-primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
-    /* ---- Latest GitHub repositories ---- */
-    .subsection-title { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; margin: 64px 0 8px; }
-    .repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
-    .repo-card { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-    .repo-card h4 { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--accent); word-break: break-word; }
-    .repo-card p { color: var(--text-secondary); font-size: 0.9rem; flex-grow: 1; }
-    .repo-meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-secondary); }
-    .repo-empty { color: var(--text-secondary); }
 
     /* ---- Contact form ---- */
     .contact-form { max-width: 540px; margin: 0 auto 36px; text-align: left; }
@@ -1440,11 +1432,6 @@
         </div>
       </div>
 
-      <h3 class="subsection-title">Latest from GitHub</h3>
-      <p class="section-subtitle">My most recently updated public repositories, loaded automatically.</p>
-      <div class="repo-grid" id="repoGrid" aria-live="polite">
-        <p class="repo-empty">Loading repositories&hellip;</p>
-      </div>
     </div>
   </section>
 
@@ -1692,13 +1679,10 @@
   <script>
     // ===================== CONFIG (edit these) =====================
     const CONFIG = {
-      githubUser: "maddyintech",
       // Paste live demo links (for example Hugging Face Spaces). Leave "" to keep the button hidden.
       demos: { sns: "", dressing: "" },
       // Paste the exact repository links. Leave "" to link to your GitHub profile instead.
       repos: { sns: "", dressing: "" },
-      // Repositories hidden from the "Latest from GitHub" list
-      hideRepos: ["MY-portfolio", "maddyintech"],
       pyodideBase: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/",
 
       // Contact form: where the message is sent. Pick ONE option:
@@ -1913,74 +1897,6 @@
 
     // Hide "Verify Credential" buttons that still have the placeholder "#" link
     document.querySelectorAll('.certificate-link[href="#"]').forEach((a) => { a.hidden = true; });
-
-    // ===================== Latest GitHub repositories =====================
-    async function loadRepos() {
-      const grid = document.getElementById('repoGrid');
-      let repos = null;
-
-      // 1) File written by the GitHub Action (data/repos.json)
-      try {
-        const r = await fetch('data/repos.json', { cache: 'no-cache' });
-        if (r.ok) {
-          const j = await r.json();
-          if (Array.isArray(j) && j.length) repos = j;
-        }
-      } catch (e) { /* fall back to the live API */ }
-
-      // 2) Fallback: GitHub's public API
-      if (!repos) {
-        try {
-          const r = await fetch('https://api.github.com/users/' + CONFIG.githubUser + '/repos?per_page=100&sort=pushed');
-          if (r.ok) {
-            const j = await r.json();
-            repos = j.filter((x) => !x.fork).map((x) => ({
-              name: x.name, url: x.html_url, desc: x.description,
-              lang: x.language, stars: x.stargazers_count, pushed: x.pushed_at
-            }));
-          }
-        } catch (e) { /* offline or rate limited */ }
-      }
-
-      grid.textContent = '';
-      repos = (repos || []).filter((r) => !CONFIG.hideRepos.includes(r.name));
-      repos.sort((a, b) => String(b.pushed || '').localeCompare(String(a.pushed || '')));
-      repos = repos.slice(0, 6);
-
-      if (!repos.length) {
-        const p = document.createElement('p');
-        p.className = 'repo-empty';
-        p.append('Repositories could not be loaded right now. See them on ');
-        const a = document.createElement('a');
-        a.href = 'https://github.com/' + CONFIG.githubUser;
-        a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = 'GitHub';
-        a.style.color = 'var(--accent)';
-        p.append(a, '.');
-        grid.appendChild(p);
-        return;
-      }
-
-      repos.forEach((r) => {
-        const card = document.createElement('a');
-        card.className = 'repo-card hover-float-card';
-        card.href = r.url; card.target = '_blank'; card.rel = 'noopener';
-
-        const h = document.createElement('h4'); h.textContent = r.name;
-        const p = document.createElement('p'); p.textContent = r.desc || 'No description yet.';
-        const meta = document.createElement('div'); meta.className = 'repo-meta';
-        if (r.lang) { const s = document.createElement('span'); s.textContent = r.lang; meta.appendChild(s); }
-        const st = document.createElement('span'); st.textContent = '★ ' + (r.stars || 0); meta.appendChild(st);
-        if (r.pushed) {
-          const d = document.createElement('span');
-          d.textContent = 'Updated ' + new Date(r.pushed).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-          meta.appendChild(d);
-        }
-        card.append(h, p, meta);
-        grid.appendChild(card);
-      });
-    }
-    loadRepos();
 
     // ===================== Contact form (sends without leaving the page) =====================
     (function () {
