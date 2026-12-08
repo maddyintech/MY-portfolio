@@ -1035,6 +1035,41 @@
     .btn-3d-primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
 
+    /* ---- NLP demo ---- */
+    .nlp-card { padding: 28px; margin-top: 28px; }
+    .nlp-head h3 { font-family: var(--font-heading); font-size: 1.35rem; margin-bottom: 6px; color: var(--text-primary); }
+    .nlp-head p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 4px; }
+    .nlp-input { width: 100%; min-height: 110px; resize: vertical; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 16px; font-family: var(--font-main); font-size: 1rem; line-height: 1.5; }
+    .nlp-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .nlp-samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 14px; }
+    .nlp-chip { background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--border-color); border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: var(--font-main); transition: var(--transition); }
+    .nlp-chip:hover { border-color: var(--border-hover); }
+    .nlp-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .nlp-result { margin-top: 22px; display: none; }
+    .nlp-result.show { display: block; }
+    .nlp-verdict { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-bottom: 16px; }
+    .nlp-label { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; }
+    .nlp-label.pos { color: #4ade80; } .nlp-label.neg { color: #f87171; } .nlp-label.neu { color: var(--accent); }
+    .nlp-meter { flex: 1 1 220px; min-width: 180px; }
+    .nlp-track { position: relative; height: 10px; border-radius: 999px; background: linear-gradient(90deg, #f87171, #64748b 50%, #4ade80); opacity: 0.85; }
+    .nlp-dot { position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--bg-primary); box-shadow: 0 0 0 2px var(--accent); transform: translate(-50%, -50%); transition: left 0.5s ease; }
+    .nlp-scale { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-secondary); margin-top: 6px; }
+    .nlp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .nlp-stat { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 12px; text-align: center; }
+    .nlp-stat b { display: block; font-family: var(--font-heading); font-size: 1.25rem; color: var(--text-primary); }
+    .nlp-stat span { font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.8px; }
+    .nlp-marked { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 16px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+    .nlp-marked .w-pos { background: rgba(74,222,128,0.2); color: #4ade80; border-radius: 5px; padding: 1px 4px; font-weight: 700; }
+    .nlp-marked .w-neg { background: rgba(248,113,113,0.2); color: #f87171; border-radius: 5px; padding: 1px 4px; font-weight: 700; }
+    :root[data-theme="light"] .nlp-marked .w-pos { color: #15803d; }
+    :root[data-theme="light"] .nlp-marked .w-neg { color: #b91c1c; }
+    :root[data-theme="light"] .nlp-label.pos { color: #15803d; }
+    :root[data-theme="light"] .nlp-label.neg { color: #b91c1c; }
+    .nlp-kw { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nlp-details { margin-top: 18px; }
+    .nlp-details summary { cursor: pointer; color: var(--accent); font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; }
+    .nlp-details pre { margin-top: 10px; max-height: 320px; overflow: auto; }
+
     /* ---- Contact form ---- */
     .contact-form { max-width: 540px; margin: 0 auto 36px; text-align: left; }
     .form-title { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; margin-bottom: 18px; text-align: center; color: var(--text-primary); }
@@ -1459,6 +1494,49 @@
         <textarea id="pyCode" class="pg-editor" spellcheck="false" autocomplete="off" aria-label="Python code editor"></textarea>
         <label for="pyOut" class="pg-label">Output</label>
         <pre id="pyOut" class="pg-output" aria-live="polite">Press Run to see the output.</pre>
+      </div>
+
+      <div class="pg-card nlp-card hover-float-card" id="nlpDemo">
+        <div class="nlp-head">
+          <h3><i class="fa-solid fa-language"></i> NLP Demo: Text Sentiment Analyzer</h3>
+          <p>Type or paste any English text. Python (running in your browser) cleans it, tokenizes it, handles negations like &ldquo;not good&rdquo;, scores the sentiment and lists the key words.</p>
+        </div>
+        <label for="nlpText" class="pg-label">Your text</label>
+        <textarea id="nlpText" class="nlp-input" maxlength="1000" spellcheck="false" aria-label="Text to analyze"></textarea>
+        <div class="nlp-samples" role="group" aria-label="Sample texts">
+          <span class="pg-status" style="margin-left:0">Try:</span>
+          <button type="button" class="nlp-chip" data-sample="Markets rally as strong earnings boost investor confidence and profit growth.">Positive news</button>
+          <button type="button" class="nlp-chip" data-sample="Stocks crash as weak sales and rising fear cause heavy losses for investors.">Negative news</button>
+          <button type="button" class="nlp-chip" data-sample="The new model is not bad, but the results are not great either and the training was very slow.">Tricky (negation)</button>
+        </div>
+        <div class="nlp-actions">
+          <button type="button" class="btn-3d-primary" id="nlpRun"><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze</button>
+          <span class="pg-status" id="nlpStatus" role="status">Python loads on the first run</span>
+        </div>
+        <div class="nlp-result" id="nlpResult" aria-live="polite">
+          <div class="nlp-verdict">
+            <div class="nlp-label" id="nlpLabel"></div>
+            <div class="nlp-meter">
+              <div class="nlp-track"><div class="nlp-dot" id="nlpDot" style="left:50%"></div></div>
+              <div class="nlp-scale"><span>Negative</span><span id="nlpScore"></span><span>Positive</span></div>
+            </div>
+          </div>
+          <div class="nlp-stats">
+            <div class="nlp-stat"><b id="nlpWords">0</b><span>Words</span></div>
+            <div class="nlp-stat"><b id="nlpSent">0</b><span>Sentences</span></div>
+            <div class="nlp-stat"><b id="nlpPos">0</b><span>Positive words</span></div>
+            <div class="nlp-stat"><b id="nlpNeg">0</b><span>Negative words</span></div>
+          </div>
+          <label class="pg-label">Scored words highlighted</label>
+          <div class="nlp-marked" id="nlpMarked"></div>
+          <label class="pg-label">Top keywords</label>
+          <div class="nlp-kw" id="nlpKw"></div>
+        </div>
+        <p class="pg-note">This is a transparent word-list (lexicon) method with negation and intensifier rules, not a trained machine-learning model. It works best on short English text.</p>
+        <details class="nlp-details">
+          <summary>View the Python code behind this demo</summary>
+          <pre class="pg-output" id="nlpCode"></pre>
+        </details>
       </div>
     </div>
   </section>
@@ -2076,6 +2154,115 @@
         pyRun.disabled = false;
       }
     });
+
+    // ===================== NLP demo (Pyodide, standard library only) =====================
+    const NLP_PY = String.raw`
+import json, re
+from collections import Counter
+
+POS = {"good":1,"great":2,"excellent":3,"amazing":3,"awesome":3,"love":2,"like":1,"best":2,"better":1,
+       "happy":2,"fast":1,"strong":1,"rally":2,"boost":2,"gain":1,"growth":1,"profit":2,"surge":2,
+       "confidence":1,"beat":1,"win":2,"success":2,"improve":1,"improved":1,"smooth":1,"clean":1,
+       "nice":1,"perfect":3,"helpful":2,"reliable":2,"efficient":2,"impressive":2,"positive":1}
+NEG = {"bad":-1,"poor":-2,"terrible":-3,"awful":-3,"horrible":-3,"hate":-2,"worst":-3,"worse":-2,
+       "slow":-1,"weak":-1,"fall":-1,"drop":-1,"loss":-2,"losses":-2,"crash":-3,"decline":-1,"fear":-2,
+       "miss":-1,"cut":-1,"fail":-2,"failed":-2,"failure":-2,"bug":-1,"broken":-2,"sad":-2,"angry":-2,
+       "problem":-1,"error":-1,"risk":-1,"heavy":-1,"negative":-1,"disappointing":-2}
+NEGATORS = {"not","no","never","hardly","without","cannot","cant","dont","doesnt","didnt","isnt","wasnt","wont","arent","neither","nor"}
+BOOST = {"very":1.5,"extremely":2.0,"really":1.3,"highly":1.5,"so":1.3,"slightly":0.5,"somewhat":0.7}
+STOP = set("a an the and or but if of to in on at by for with from as is are was were be been it its this that these those i you he she we they my your our their me him her us them there here than then so too very can will just also have has had do does did not no".split())
+
+TOKEN = re.compile(r"[A-Za-z']+")
+
+def nlp_analyze(text):
+    text = text[:1000]
+    toks = [t.lower().replace("'", "") for t in TOKEN.findall(text)]
+    signs, total, npos, nneg = [], 0.0, 0, 0
+    for i, w in enumerate(toks):
+        val = POS.get(w, 0) or NEG.get(w, 0)
+        if not val:
+            signs.append(0)
+            continue
+        val = float(val)
+        if i > 0 and toks[i-1] in BOOST:
+            val *= BOOST[toks[i-1]]
+        if any(t in NEGATORS for t in toks[max(0, i-3):i]):
+            val = -0.8 * val
+        total += val
+        if val > 0:
+            npos += 1; signs.append(1)
+        else:
+            nneg += 1; signs.append(-1)
+    compound = total / ((total * total + 6) ** 0.5)
+    label = "Positive" if compound > 0.12 else "Negative" if compound < -0.12 else "Neutral"
+    kws = Counter(w for w in toks if w not in STOP and len(w) > 2)
+    segs, k = [], 0
+    for m in re.finditer(r"[A-Za-z']+|[^A-Za-z']+", text):
+        if TOKEN.fullmatch(m.group()):
+            segs.append([m.group(), signs[k]]); k += 1
+        else:
+            segs.append([m.group(), 0])
+    return json.dumps({
+        "label": label, "compound": round(compound, 2),
+        "words": len(toks), "sentences": max(1, len(re.findall(r"[.!?]+", text))) if toks else 0,
+        "pos": npos, "neg": nneg,
+        "keywords": kws.most_common(6), "segments": segs})
+`;
+
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const box = $('nlpText'), runBtn = $('nlpRun'), status = $('nlpStatus'), result = $('nlpResult');
+      if (!box || !runBtn) return;
+      $('nlpCode').textContent = NLP_PY.trim();
+      box.value = 'Markets rally as strong earnings boost investor confidence and profit growth.';
+      document.querySelectorAll('.nlp-chip').forEach((b) => b.addEventListener('click', () => {
+        box.value = b.getAttribute('data-sample'); box.focus();
+      }));
+      let defined = false;
+
+      runBtn.addEventListener('click', async () => {
+        const text = box.value.trim();
+        if (!text) { status.textContent = 'Please type some text first.'; box.focus(); return; }
+        runBtn.disabled = true;
+        try {
+          status.textContent = !pyPromise ? 'Loading Python (first run only)…' : 'Analyzing…';
+          const py = await getPyodide();
+          if (!defined) { py.runPython(NLP_PY); defined = true; }
+          const fn = py.globals.get('nlp_analyze');
+          let r;
+          try { r = JSON.parse(fn(text)); } finally { fn.destroy(); }
+
+          const label = $('nlpLabel');
+          label.textContent = r.label;
+          label.className = 'nlp-label ' + (r.label === 'Positive' ? 'pos' : r.label === 'Negative' ? 'neg' : 'neu');
+          $('nlpScore').textContent = 'Score ' + (r.compound > 0 ? '+' : '') + r.compound.toFixed(2);
+          $('nlpDot').style.left = ((r.compound + 1) / 2 * 100).toFixed(1) + '%';
+          $('nlpWords').textContent = r.words;
+          $('nlpSent').textContent = r.sentences;
+          $('nlpPos').textContent = r.pos;
+          $('nlpNeg').textContent = r.neg;
+
+          const marked = $('nlpMarked'); marked.textContent = '';
+          r.segments.forEach(([t, s]) => {
+            if (!s) { marked.appendChild(document.createTextNode(t)); return; }
+            const el = document.createElement('span');
+            el.className = s > 0 ? 'w-pos' : 'w-neg'; el.textContent = t; marked.appendChild(el);
+          });
+          const kw = $('nlpKw'); kw.textContent = '';
+          if (!r.keywords.length) kw.textContent = 'No keywords found.';
+          r.keywords.forEach(([w, n]) => {
+            const el = document.createElement('span');
+            el.className = 'tag'; el.textContent = w + ' ×' + n; kw.appendChild(el);
+          });
+          result.classList.add('show');
+          status.textContent = 'Done';
+        } catch (err) {
+          status.textContent = 'Error: ' + String((err && err.message) || err).split('\n').slice(-1)[0];
+        } finally {
+          runBtn.disabled = false;
+        }
+      });
+    })();
 
     // ===================== Random AI/ML headline (fresh on every visit) =====================
     (async function () {
