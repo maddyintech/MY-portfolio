@@ -159,28 +159,6 @@
       -webkit-text-fill-color: var(--accent);
     }
 
-    /* Theme Toggle Button Top Left */
-    .theme-toggle-btn {
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--badge-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      color: var(--accent);
-      cursor: pointer;
-      font-size: 1rem;
-      transition: var(--transition);
-    }
-
-    .theme-toggle-btn:hover {
-      border-color: var(--accent);
-      transform: scale(1.08) rotate(15deg);
-      box-shadow: 0 0 12px var(--accent-glow);
-    }
-
     .nav-right-cluster {
       display: flex;
       align-items: center;
@@ -1185,9 +1163,12 @@
     <div class="container">
       <nav>
         <div class="nav-left-cluster">
-          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
-            <i class="fa-solid fa-moon" id="themeIcon"></i>
-          </button>
+          <a href="#contact" class="nav-3d-link" title="Contact Me">
+            <div class="nav-3d-container">
+              <div id="navbar-3d-canvas"></div>
+              <span class="nav-3d-label" id="matrixLetter">M</span>
+            </div>
+          </a>
           <a href="#" class="logo" aria-label="Back to top">Madhav<span>atwork</span></a>
         </div>
         <div class="nav-right-cluster">
@@ -1207,12 +1188,6 @@
           <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
             <i class="fa-solid fa-bars" id="menuIcon"></i>
           </button>
-          <a href="#contact" class="nav-3d-link" title="Contact Me">
-            <div class="nav-3d-container">
-              <div id="navbar-3d-canvas"></div>
-              <span class="nav-3d-label" id="matrixLetter">M</span>
-            </div>
-          </a>
         </div>
       </nav>
     </div>
@@ -2005,35 +1980,14 @@
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ===================== Theme toggle =====================
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const themeIcon = document.getElementById('themeIcon');
+    // ===================== Theme: dark only =====================
     const htmlElement = document.documentElement;
 
     function safeGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function safeSet(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ } }
 
-    const savedTheme = safeGet('portfolio-theme') || 'dark';
-    htmlElement.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
-
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = htmlElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      htmlElement.setAttribute('data-theme', newTheme);
-      safeSet('portfolio-theme', newTheme);
-      updateThemeIcon(newTheme);
-    });
-
-    function updateThemeIcon(theme) {
-      if (theme === 'light') {
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-      } else {
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-      }
-    }
+    htmlElement.setAttribute('data-theme', 'dark');
+    try { localStorage.removeItem('portfolio-theme'); } catch (e) { /* storage blocked */ }
 
     // ===================== Mobile menu =====================
     const menuToggle = document.getElementById('menuToggle');
