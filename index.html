@@ -1344,6 +1344,129 @@
 })();
   </script>
 
+  <!-- 3D Business Card Section -->
+  <section id="card3d">
+    <style>
+      #card3d { padding: 60px 0; text-align: center; }
+      .mc-stage { perspective: 1200px; width: min(560px, 100%); margin: 0 auto; padding: 30px 0; }
+      .mc-card { position: relative; aspect-ratio: 560 / 323; transform-style: preserve-3d; touch-action: none; user-select: none; -webkit-user-select: none; }
+      
+      .mc-face, .mc-edge { position: absolute; inset: 0; border-radius: 4% / 7%; }
+      .mc-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(4px); }
+      .mc-face.back { transform: rotateY(180deg) translateZ(4px); }
+      .mc-face svg { display: block; width: 100%; height: 100%; text-align: left; font-family: var(--font-main); }
+      .mc-face .mc-h { font-family: var(--font-heading); }
+      .mc-edge { background: var(--accent); }
+      .mc-hint { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 14px; }
+      .mc-fx { position: absolute; left: -15%; top: -25%; width: 130%; height: 150%; pointer-events: none; }
+      .mc-face { background: var(--bg-secondary); }
+      .mc-face > svg { transition: opacity 0.9s ease; }
+      .mc-links { display: flex; gap: 22px; justify-content: center; color: var(--accent); font-weight: 700; }
+    </style>
+    <div class="container">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mcBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--bg-secondary)"/><stop offset="1" style="stop-color:var(--bg-primary)"/></linearGradient></defs></svg>
+      <div class="mc-stage">
+        <div class="mc-card" id="mcCard">
+          <div class="mc-edge" style="transform:translateZ(-2px)"></div><div class="mc-edge"></div><div class="mc-edge" style="transform:translateZ(2px)"></div>
+          <div class="mc-face"><svg viewBox="0 0 560 323" role="img" aria-label="Front of Madhav Kumar's card"><rect x="1" y="1" width="558" height="321" rx="22" fill="url(#mcBg)" stroke-width="1.5" style="stroke:var(--accent)"/><g stroke-width=".8" opacity=".6" fill="none" style="stroke:var(--accent-secondary)"><path d="M330 2L381 30L436 42L508 52L523 106L455 143L436 42M381 30L455 143M436 42L523 106L553 100L508 52L470 14L436 42M523 106L511 224M455 143L511 224M508 52L558 24M553 100L558 180"/></g><circle cx="381" cy="30" r="2.5" style="fill:var(--accent)"/><circle cx="436" cy="42" r="2.5" style="fill:var(--accent)"/><circle cx="508" cy="52" r="4" style="fill:var(--accent)"/><circle cx="553" cy="100" r="2.5" style="fill:var(--accent)"/><circle cx="523" cy="106" r="4" style="fill:var(--accent)"/><circle cx="455" cy="143" r="2.5" style="fill:var(--accent)"/><circle cx="511" cy="224" r="2.5" style="fill:var(--accent)"/><circle cx="470" cy="14" r="2.5" style="fill:var(--accent)"/><path d="M14 58V24L26 13H68M546 270V300L534 310H492" fill="none" stroke-width="3" style="stroke:var(--accent)"/><text x="34" y="62" font-size="33" font-weight="800" class="mc-h" style="fill:var(--text-primary)">MADHAV KUMAR</text><text x="34" y="92" font-size="15"  style="fill:var(--accent)">B.Tech AI &amp; ML | Data Scientist &amp; Python Developer</text><text x="34" y="113" font-size="13"  style="fill:var(--text-secondary)">Teerthanker Mahaveer University  •  Gurgaon</text><rect x="34" y="142" width="287" height="25" rx="12.5" stroke="#22c55e" style="fill:var(--badge-bg)"/><circle cx="48" cy="154.5" r="4" fill="#4ade80"/><text x="58" y="159" font-size="12.5" textLength="252" style="fill:var(--text-primary)">Open to Work | Freelance &amp; AI/ML Consulting</text><rect x="334" y="142" width="25" height="25" rx="4" style="fill:var(--accent-secondary)"/><text x="338" y="161" font-size="17" font-weight="800" style="fill:var(--bg-primary)">in</text><rect x="34" y="180" width="54" height="23" rx="11.5" style="fill:var(--badge-bg);stroke:var(--border-color)"/><text x="61.0" y="196" font-size="12" text-anchor="middle" style="fill:var(--text-primary)">Python</text><rect x="95" y="180" width="111" height="23" rx="11.5" style="fill:var(--badge-bg);stroke:var(--border-color)"/><text x="150.5" y="196" font-size="12" text-anchor="middle" style="fill:var(--text-primary)">Machine Learning</text><rect x="213" y="180" width="103" height="23" rx="11.5" style="fill:var(--badge-bg);stroke:var(--border-color)"/><text x="264.5" y="196" font-size="12" text-anchor="middle" style="fill:var(--text-primary)">NLP &amp; Analytics</text><rect x="323" y="180" width="86" height="23" rx="11.5" style="fill:var(--badge-bg);stroke:var(--border-color)"/><text x="366.0" y="196" font-size="12" text-anchor="middle" style="fill:var(--text-primary)">Data Science</text><rect x="416" y="180" width="106" height="23" rx="11.5" style="fill:var(--badge-bg);stroke:var(--border-color)"/><text x="469.0" y="196" font-size="12" text-anchor="middle" style="fill:var(--text-primary)">3D Web Systems</text><text x="34" y="226" font-size="14" font-style="italic" style="fill:var(--text-secondary)">Precision code &amp; intelligent systems — real-world impact.</text><path d="M34 243H526" style="stroke:var(--border-color)"/><text x="34" y="268" font-size="12.5"  style="fill:var(--text-secondary)">linkedin.com/in/madhav-kumar-ab4bb6384</text><text x="34" y="286" font-size="12.5"  style="fill:var(--text-secondary)">github.com/maddyintech</text></svg></div>
+          <div class="mc-face back"><svg viewBox="0 0 560 323" role="img" aria-label="Back of Madhav Kumar's card with contact details"><rect x="1" y="1" width="558" height="321" rx="22" fill="url(#mcBg)" stroke-width="1.5" style="stroke:var(--accent)"/><g fill="none" stroke-width="1.2" opacity=".85" style="stroke:var(--accent-secondary)"><path d="M310 29H390L420 50H450M326 13H425L445 35V50M341 53H385L412 78H450M367 90H428M395 110L410 98H450M462 115V150L440 170V190M477 115V180M492 115V170L505 182M507 108L525 126V160M506 78H535L558 60M506 92H558M470 50V25L490 8M488 50V20M558 200H500L470 230H395M558 220H515L478 257H420L400 275H368M558 248H530L495 283H440M545 310L558 298"/></g><circle cx="310" cy="29" r="3" style="fill:var(--accent)"/><circle cx="326" cy="13" r="3" style="fill:var(--accent)"/><circle cx="341" cy="53" r="3" style="fill:var(--accent)"/><circle cx="367" cy="90" r="3" style="fill:var(--accent)"/><circle cx="395" cy="110" r="3" style="fill:var(--accent)"/><circle cx="440" cy="190" r="3" style="fill:var(--accent)"/><circle cx="477" cy="180" r="3" style="fill:var(--accent)"/><circle cx="505" cy="182" r="3" style="fill:var(--accent)"/><circle cx="470" cy="230" r="3" style="fill:var(--accent)"/><circle cx="435" cy="200" r="3" style="fill:var(--accent)"/><circle cx="420" cy="257" r="3" style="fill:var(--accent)"/><circle cx="368" cy="275" r="3" style="fill:var(--accent)"/><circle cx="394" cy="34" r="3" style="fill:var(--accent)"/><circle cx="450" cy="290" r="3" style="fill:var(--accent)"/><circle cx="504" cy="256" r="3" style="fill:var(--accent)"/><path d="M456 50v-8M456 108v8M465 50v-8M465 108v8M474 50v-8M474 108v8M483 50v-8M483 108v8M492 50v-8M492 108v8M448 58h-8M506 58h8M448 67h-8M506 67h8M448 76h-8M506 76h8M448 85h-8M506 85h8M448 94h-8M506 94h8M448 103h-8M506 103h8" stroke-width="3" style="stroke:var(--accent)"/><rect x="448" y="50" width="58" height="58" rx="7" stroke-width="2.5" style="fill:var(--bg-secondary);stroke:var(--accent);filter:drop-shadow(0 0 7px var(--accent))"/><rect x="455" y="57" width="44" height="44" rx="4" fill="none" style="stroke:var(--accent-secondary)"/><text x="477" y="87" font-size="23" font-weight="900" text-anchor="middle" class="mc-h" style="fill:var(--accent)">MK</text><text x="38" y="69" font-size="31" font-weight="800" class="mc-h" style="fill:var(--text-primary)">MADHAV KUMAR</text><text x="38" y="93" font-size="15" textLength="305" lengthAdjust="spacingAndGlyphs" style="fill:var(--text-secondary)">AI / ML ENGINEER &amp; PYTHON DEVELOPER</text><text x="38" y="115" font-size="13"  style="fill:var(--text-secondary)">Madhavatwork</text><path d="M38 132H353M38 279H353" style="stroke:var(--border-color)"/><text x="47" y="167" font-size="17" text-anchor="middle" style="fill:var(--accent);font-family:'Font Awesome 6 Solid';font-weight:900">&#xf0e0;</text><text x="66" y="166" font-size="14"  style="fill:var(--text-primary)">madhavkatyanatwork@gmail.com</text><text x="47" y="195" font-size="17" text-anchor="middle" style="fill:var(--accent);font-family:'Font Awesome 6 Brands';font-weight:400">&#xf08c;</text><text x="66" y="194" font-size="14"  style="fill:var(--text-primary)">linkedin.com/in/madhav-kumar-ab4bb6384</text><text x="47" y="222" font-size="17" text-anchor="middle" style="fill:var(--accent);font-family:'Font Awesome 6 Brands';font-weight:400">&#xf09b;</text><text x="66" y="221" font-size="14"  style="fill:var(--text-primary)">github.com/maddyintech</text><text x="47" y="250" font-size="17" text-anchor="middle" style="fill:var(--accent);font-family:'Font Awesome 6 Solid';font-weight:900">&#xf3c5;</text><text x="66" y="249" font-size="14"  style="fill:var(--text-primary)">Gurgaon, India • Remote</text><text x="38" y="300" font-size="13" font-style="italic" style="fill:var(--text-secondary)">Crafting Automated Systems &amp; Intelligent NLP Pipelines</text></svg></div>
+        </div>
+      </div>
+      <p class="mc-hint">Move your mouse across this section to rotate the card</p>
+      <p class="mc-links"><a href="mailto:madhavkatyanatwork@gmail.com">Email</a><a href="https://www.linkedin.com/in/madhav-kumar-ab4bb6384" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/maddyintech" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+    <script>
+      (function () {
+        const sec = document.getElementById('card3d'), card = document.getElementById('mcCard');
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const INK = ".,:;-~=+*cxoahkbdpqwmZO0QLCJUYX#MW&8%B@$";
+        const faces = [...card.querySelectorAll('.mc-face')].map((el) => {
+          const svg = el.querySelector('svg'), cv = document.createElement('canvas');
+          cv.className = 'mc-fx'; el.appendChild(cv);
+          if (!still) svg.style.opacity = 0;
+          return { svg, cv, g: cv.getContext('2d'), cells: [] };
+        });
+        let t0 = 0, visible = false, rx = 0, ry = 0, tx = 0, ty = 0;
+
+        // read each face as an image and turn it into coloured characters
+        function sample(f) {
+          const css = getComputedStyle(document.documentElement);
+          const resolve = (s) => s.replace(/var\((--[\w-]+)\)/g, (m, n) => css.getPropertyValue(n).trim().replace(/"/g, "'"));
+          const defs = document.getElementById('mcBg').parentNode.outerHTML;
+          const src = resolve(f.svg.outerHTML.replace(/opacity: ?[\d.]+;?/, '')
+            .replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg" width="560" height="323"')
+            .replace(/(<svg[^>]*>)/, '$1' + defs));
+          const img = new Image();
+          img.onload = () => {
+            const cols = 90, rows = 32, o = document.createElement('canvas');
+            o.width = cols; o.height = rows;
+            const x = o.getContext('2d'); x.drawImage(img, 0, 0, cols, rows);
+            const p = x.getImageData(0, 0, cols, rows).data;
+            f.cells = [];
+            for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+              const k = (j * cols + i) * 4;
+              if (p[k + 3] < 100) continue;
+              const l = (0.3 * p[k] + 0.59 * p[k + 1] + 0.11 * p[k + 2]) / 255;
+              const light = document.documentElement.dataset.theme === 'light';
+              const ink = light ? 1 - l : l;
+              f.cells.push({ x: i / cols, y: j / rows, col: ink < 0.2 ? css.getPropertyValue('--accent-secondary') : `rgb(${p[k]},${p[k + 1]},${p[k + 2]})`,
+                c: INK[Math.min(INK.length - 1, Math.floor(ink * INK.length))],
+                at: (1 - j / rows) * 2.5 + Math.random(), sx: Math.random() * 1.3 - 0.15, sy: Math.random() * 1.5 - 0.25 });
+            }
+          };
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src);
+        }
+
+        function fx(f, t) {
+          const w = f.cv.clientWidth, h = f.cv.clientHeight, W = w / 1.3, H = h / 1.5, g = f.g;
+          if (f.cv.width !== w) { f.cv.width = w; f.cv.height = h; }
+          g.clearRect(0, 0, w, h);
+          const done = t > 4.4, sweep = (t * 0.25 % 1.6);
+          const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+          g.font = `bold ${W / 60}px ui-monospace, Menlo, monospace`; g.textBaseline = 'top';
+          f.svg.style.opacity = t > 3.8 ? 1 : 0;
+          for (const q of f.cells) {
+            const k = Math.min(1, Math.max(0, (t - q.at) / 1.4));
+            if (!k) continue;
+            const near = Math.abs(q.y - sweep) < 0.04;
+            if (done && !near) continue;
+            const e = 1 - Math.pow(1 - k, 3);
+            g.globalAlpha = done ? 0.35 : e * Math.min(1, Math.max(0, 4.4 - t));
+            g.fillStyle = done ? accent : q.col;
+            g.fillText(k < 1 ? INK[Math.random() * INK.length | 0] : q.c,
+              W * (0.15 + q.sx + (q.x - q.sx) * e), H * (0.25 + q.sy + (q.y - q.sy) * e));
+          }
+        }
+
+        // the card follows the pointer: left to right turns it a full 360 degrees
+        function follow(e) {
+          const r = card.parentNode.getBoundingClientRect();
+          ty = (e.clientX / innerWidth - 0.5) * 360;
+          tx = Math.max(-45, Math.min(45, -(e.clientY - r.top - r.height / 2) / 5));
+        }
+        sec.addEventListener('pointermove', follow);
+        sec.addEventListener('pointerdown', follow);
+        sec.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { tx = 0; ty = 0; } });
+
+        function loop(now) {
+          rx += (tx - rx) * 0.08; ry += (ty - ry) * 0.08;
+          card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+          if (visible && !still) faces.forEach((f) => { if (f.cells.length) fx(f, (now - t0) / 1000); });
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+
+        faces.forEach(sample);
+        new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting && !visible) t0 = performance.now();
+          visible = entry.isIntersecting;
+        }, { threshold: 0.3 }).observe(card);
+        new MutationObserver(() => faces.forEach(sample))
+          .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      })();
+    </script>
+  </section>
+
   <!-- About Section -->
   <section id="about">
     <div class="container">
