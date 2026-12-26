@@ -714,15 +714,22 @@
     /* Projects Section */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      grid-template-columns: 1fr;
       gap: 28px;
     }
 
     .project-card {
-      padding: 32px;
+      padding: 40px;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     }
 
     .project-header h3 {
@@ -1567,7 +1574,7 @@
         <p class="section-subtitle">Key technical solutions and applications I've engineered.</p>
       </div>
       <div class="projects-grid">
-        <div class="project-card hover-float-card">
+        <div class="project-card">
           <div class="project-header">
             <h3>Virtual Dressing Room</h3>
             <p>A 3D Virtual Dressing Room is an AI-powered fashion visualization project that allows users to virtually preview clothing on a digital representation of themselves. The system combines computer vision, image processing, 3D visualization, and AI-based techniques to create an interactive virtual try-on experience. The project focuses on helping users visualize different outfits, colors, and clothing styles before making a selection, creating a more personalized and engaging digital shopping experience.</p>
@@ -1583,7 +1590,7 @@
             <a href="#" target="_blank" rel="noopener" data-demo="dressing" hidden>Live Demo &#8599;</a>
           </div>
         </div>
-        <div class="project-card hover-float-card">
+        <div class="project-card">
           <div class="project-header">
             <h3>SNS Analytics Dashboard</h3>
             <p>SNS Dashboard is an AI/ML-powered financial news analytics platform designed to analyze stock-market-related news and identify its sentiment. The system uses Natural Language Processing, text preprocessing, feature extraction, and machine learning techniques to classify financial news into positive, neutral, and negative sentiment categories. The project transforms unstructured financial news into meaningful visual insights through an interactive dashboard, helping users understand sentiment patterns, analyze news trends, and explore market-related information in a more structured and accessible way.</p>
