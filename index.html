@@ -740,10 +740,46 @@
       color: var(--text-primary);
     }
 
-    .project-header p {
+    .project-header .tag-container { margin-top: 4px; }
+    .project-desc p {
       color: var(--text-secondary);
       font-size: 0.95rem;
-      margin-bottom: 24px;
+      margin: 0;
+    }
+
+    /* Hover pop-up: details expand and the card pops forward */
+    .project-card {
+      position: relative;
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+    }
+    .project-reveal {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1), opacity .35s ease;
+    }
+    .project-reveal-inner { overflow: hidden; min-height: 0; }
+    .project-desc { padding-top: 20px; }
+    .project-card:hover, .project-card:focus-within {
+      transform: scale(1.03);
+      z-index: 2;
+      border-color: var(--border-hover);
+      box-shadow: 0 28px 60px rgba(0,0,0,.55), 0 0 40px var(--accent-glow);
+    }
+    .project-card:hover .project-reveal, .project-card:focus-within .project-reveal {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .project-card:focus { outline: none; }
+    .project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (hover: none) {
+      .project-reveal { grid-template-rows: 1fr; opacity: 1; }
+      .project-card { cursor: default; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-card, .project-reveal { transition: none; }
+      .project-card:hover, .project-card:focus-within { transform: none; }
     }
 
     .project-links {
@@ -1574,10 +1610,9 @@
         <p class="section-subtitle">Key technical solutions and applications I've engineered.</p>
       </div>
       <div class="projects-grid">
-        <div class="project-card">
+        <div class="project-card" tabindex="0">
           <div class="project-header">
             <h3>Virtual Dressing Room</h3>
-            <p>A 3D Virtual Dressing Room is an AI-powered fashion visualization project that allows users to virtually preview clothing on a digital representation of themselves. The system combines computer vision, image processing, 3D visualization, and AI-based techniques to create an interactive virtual try-on experience. The project focuses on helping users visualize different outfits, colors, and clothing styles before making a selection, creating a more personalized and engaging digital shopping experience.</p>
             <div class="tag-container">
               <span class="tag">Computer Vision</span>
               <span class="tag">Image Processing</span>
@@ -1585,15 +1620,17 @@
               <span class="tag">Artificial Intelligence</span>
             </div>
           </div>
-          <div class="project-links">
+          <div class="project-reveal"><div class="project-reveal-inner">
+            <div class="project-desc"><p>A 3D Virtual Dressing Room is an AI-powered fashion visualization project that allows users to virtually preview clothing on a digital representation of themselves. The system combines computer vision, image processing, 3D visualization, and AI-based techniques to create an interactive virtual try-on experience. The project focuses on helping users visualize different outfits, colors, and clothing styles before making a selection, creating a more personalized and engaging digital shopping experience.</p></div>
+            <div class="project-links">
             <a href="https://github.com/maddyintech" target="_blank" rel="noopener" data-repo="dressing">GitHub Repository &#8599;</a>
             <a href="#" target="_blank" rel="noopener" data-demo="dressing" hidden>Live Demo &#8599;</a>
           </div>
+          </div></div>
         </div>
-        <div class="project-card">
+        <div class="project-card" tabindex="0">
           <div class="project-header">
             <h3>SNS Analytics Dashboard</h3>
-            <p>SNS Dashboard is an AI/ML-powered financial news analytics platform designed to analyze stock-market-related news and identify its sentiment. The system uses Natural Language Processing, text preprocessing, feature extraction, and machine learning techniques to classify financial news into positive, neutral, and negative sentiment categories. The project transforms unstructured financial news into meaningful visual insights through an interactive dashboard, helping users understand sentiment patterns, analyze news trends, and explore market-related information in a more structured and accessible way.</p>
             <div class="tag-container">
               <span class="tag">Natural Language Processing</span>
               <span class="tag">Machine Learning</span>
@@ -1602,10 +1639,13 @@
               <span class="tag">Scikit-Learn</span>
             </div>
           </div>
-          <div class="project-links">
+          <div class="project-reveal"><div class="project-reveal-inner">
+            <div class="project-desc"><p>SNS Dashboard is an AI/ML-powered financial news analytics platform designed to analyze stock-market-related news and identify its sentiment. The system uses Natural Language Processing, text preprocessing, feature extraction, and machine learning techniques to classify financial news into positive, neutral, and negative sentiment categories. The project transforms unstructured financial news into meaningful visual insights through an interactive dashboard, helping users understand sentiment patterns, analyze news trends, and explore market-related information in a more structured and accessible way.</p></div>
+            <div class="project-links">
             <a href="https://github.com/maddyintech" target="_blank" rel="noopener" data-repo="sns">GitHub Repository &#8599;</a>
             <a href="#" target="_blank" rel="noopener" data-demo="sns" hidden>Live Demo &#8599;</a>
           </div>
+          </div></div>
         </div>
       </div>
 
